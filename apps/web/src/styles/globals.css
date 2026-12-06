@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Dark mode is a `.dark` class on <html>, set before first paint by index.html
+   (saved choice in localStorage 'wishbox-theme', else the OS preference). */
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   WishBox design tokens (source of truth: CLAUDE.md > Design)
+   ------------------------------------------------------------------ */
+:root {
+  --wb-bg: #faf6ef;
+  --wb-surface: #ffffff;
+  --wb-surface2: #f3ece0;
+  --wb-ink: #1e2a23;
+  --wb-muted: #5c675f;
+  --wb-line: #e3d8c6;
+  --wb-primary: #1f4d3a;
+  --wb-on-primary: #ffffff;
+  --wb-accent: #a12a3c;
+  --wb-gold: #86601f;
+  --wb-hero: #173c2d;
+  --wb-on-hero: #f6f0e4;
+  --wb-hero-muted: #c9d5cd;
+
+  --wb-avatar-1: #e3ede7;
+  --wb-avatar-1-fg: #1f4d3a;
+  --wb-avatar-2: #f6e2e5;
+  --wb-avatar-2-fg: #8e2234;
+  --wb-avatar-3: #f3e8d2;
+  --wb-avatar-3-fg: #6e4e16;
+}
+
+.dark {
+  --wb-bg: #0d1713;
+  --wb-surface: #14221c;
+  --wb-surface2: #1b2c25;
+  --wb-ink: #f2ece0;
+  --wb-muted: #a6b2aa;
+  --wb-line: #2b3e35;
+  --wb-primary: #d9b46a;
+  --wb-on-primary: #16201b;
+  --wb-accent: #ee8e9b;
+  --wb-gold: #e0be78;
+  --wb-hero: #0f2a1f;
+  --wb-on-hero: #f6f0e4;
+  --wb-hero-muted: #b9c7be;
+
+  --wb-avatar-1: #1f3a2f;
+  --wb-avatar-1-fg: #cde5d8;
+  --wb-avatar-2: #3a1f25;
+  --wb-avatar-2-fg: #f2c5cc;
+  --wb-avatar-3: #3a3020;
+  --wb-avatar-3-fg: #ebd3a2;
+}
+
+/* shadcn semantic variables, mapped onto the WishBox tokens so shadcn
+   components pick up the theme. Note: shadcn's "accent" is a subtle hover
+   fill; WishBox's cranberry accent is exposed as `destructive` and `link`. */
+:root,
+.dark {
+  --background: var(--wb-bg);
+  --foreground: var(--wb-ink);
+  --card: var(--wb-surface);
+  --card-foreground: var(--wb-ink);
+  --popover: var(--wb-surface);
+  --popover-foreground: var(--wb-ink);
+  --primary: var(--wb-primary);
+  --primary-foreground: var(--wb-on-primary);
+  --secondary: var(--wb-surface2);
+  --secondary-foreground: var(--wb-ink);
+  --muted: var(--wb-surface2);
+  --muted-foreground: var(--wb-muted);
+  --accent: var(--wb-surface2);
+  --accent-foreground: var(--wb-ink);
+  --destructive: var(--wb-accent);
+  --border: var(--wb-line);
+  --input: var(--wb-line);
+  --ring: var(--wb-gold);
+
+  /* Buttons 12px; shadcn derives sm/md/xl from this. */
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* WishBox-specific utilities: bg-surface, bg-surface2, text-gold, text-link,
+     bg-hero, text-on-hero, text-hero-muted, bg-avatar-1 / text-avatar-1-fg, ... */
+  --color-surface: var(--wb-surface);
+  --color-surface2: var(--wb-surface2);
+  --color-gold: var(--wb-gold);
+  --color-link: var(--wb-accent);
+  --color-hero: var(--wb-hero);
+  --color-on-hero: var(--wb-on-hero);
+  --color-hero-muted: var(--wb-hero-muted);
+  --color-avatar-1: var(--wb-avatar-1);
+  --color-avatar-1-fg: var(--wb-avatar-1-fg);
+  --color-avatar-2: var(--wb-avatar-2);
+  --color-avatar-2-fg: var(--wb-avatar-2-fg);
+  --color-avatar-3: var(--wb-avatar-3);
+  --color-avatar-3-fg: var(--wb-avatar-3-fg);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Named radii from the design: rounded-input / rounded-button / rounded-card */
+  --radius-input: 10px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+
+  --container-content: 1120px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

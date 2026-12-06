@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@apollo/protobufjs': false
+  argon2: true
+  esbuild: true

@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+dist
+apps/api/drizzle
+apps/web/src/routeTree.gen.ts
+apps/web/src/graphql/generated
+apps/api/schema.gql
+apps/api/src/db/schema/auth.ts

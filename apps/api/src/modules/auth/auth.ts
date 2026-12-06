@@ -5,17 +5,19 @@ import { env } from '../../config/env.js';
 import { db } from '../../db/index.js';
 import * as schema from '../../db/schema/index.js';
 
-// Base Better Auth setup. The WishBox rules (planetmedia.in only, password-only
-// admin, verification/reset emails via Resend) are added in the auth step.
 export const auth = betterAuth({
   baseURL: env.BETTER_AUTH_URL,
   secret: env.BETTER_AUTH_SECRET,
   trustedOrigins: [env.WEB_ORIGIN],
   database: drizzleAdapter(db, { provider: 'pg', schema }),
+  user: {
+    additionalFields: {
+      department: { type: 'string', required: false, input: true },
+      aboutMe: { type: 'string', required: false, input: false, defaultValue: '' },
+    },
+  },
   emailAndPassword: {
     enabled: true,
-    // argon2 instead of the default scrypt, so ADMIN_PASSWORD_HASH (argon2)
-    // can be stored directly as the admin's credential.
     password: {
       hash: (password) => hash(password),
       verify: ({ hash: stored, password }) => verify(stored, password),

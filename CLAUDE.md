@@ -14,7 +14,7 @@ Tooling is set up: Nest, Vite, Drizzle, Better Auth base config, ESLint, Prettie
 
 ## Commands (run from the repo root)
 
-- `pnpm db:up` / `pnpm db:down`: local Postgres 18 in Docker (`postgres:postgres@localhost:5432/wishbox`), for development only
+- `pnpm db:up` / `pnpm db:down`: local Postgres 18 in Docker (`postgres:postgres@localhost:5433/wishbox`), for development only. It uses port 5433 because a native Windows PostgreSQL service already holds 5432
 - `pnpm dev`: builds shared, then runs shared (tsc watch), the API (port 4000) and the web app (port 5173) in parallel · `pnpm dev:api` / `pnpm dev:web`: one app
 - `pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm format` / `format:check`
 - For one package: `pnpm --filter @wishbox/api <script>` (also `@wishbox/web`, `@wishbox/shared`)

@@ -12,6 +12,8 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
+  department: text("department"),
+  aboutMe: text("about_me").default(""),
 });
 
 export const session = pgTable(

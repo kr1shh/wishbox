@@ -19,7 +19,8 @@ export const CLIENT_IP_HEADER = 'x-wishbox-client-ip';
 
 const isCompanyEmail = (email: string) => email.toLowerCase().endsWith(`@${ALLOWED_EMAIL_DOMAIN}`);
 
-const forbidden = (message: string) => new APIError('FORBIDDEN', { message });
+// The code survives Better Auth's OAuth error redirect (?error=CODE), so the web app can show the right message.
+const forbidden = (code: string, message: string) => new APIError('FORBIDDEN', { code, message });
 
 const ADMIN_PASSWORD_ONLY = 'This account can only sign in with its password.';
 const COMPANY_EMAIL_ONLY = `Use your @${ALLOWED_EMAIL_DOMAIN} email address.`;
@@ -31,9 +32,13 @@ function validate(schema: z.ZodType, value: unknown) {
   }
 }
 
-async function rejectIfAdminSession(ctx: Parameters<typeof getSessionFromCtx>[0], message: string) {
+async function rejectIfAdminSession(
+  ctx: Parameters<typeof getSessionFromCtx>[0],
+  code: string,
+  message: string,
+) {
   const session = await getSessionFromCtx(ctx);
-  if (session && isAdminEmail(session.user.email)) throw forbidden(message);
+  if (session && isAdminEmail(session.user.email)) throw forbidden(code, message);
 }
 
 export const auth = betterAuth({
@@ -96,22 +101,28 @@ export const auth = betterAuth({
       switch (ctx.path) {
         case '/sign-up/email': {
           const email = String(ctx.body?.email ?? '');
-          if (!isCompanyEmail(email)) throw forbidden(COMPANY_EMAIL_ONLY);
-          if (isAdminEmail(email)) throw forbidden('This email address cannot be used to sign up.');
+          if (!isCompanyEmail(email)) throw forbidden('COMPANY_EMAIL_ONLY', COMPANY_EMAIL_ONLY);
+          if (isAdminEmail(email))
+            throw forbidden('ADMIN_EMAIL_SIGN_UP', 'This email address cannot be used to sign up.');
           validate(userNameSchema, ctx.body?.name);
           validate(departmentSchema, ctx.body?.department);
           return;
         }
         case '/update-user': {
-          if (ctx.body?.image !== undefined) throw forbidden('Profile photos cannot be changed.');
+          if (ctx.body?.image !== undefined)
+            throw forbidden('PHOTO_NOT_EDITABLE', 'Profile photos cannot be changed.');
           if (ctx.body?.name !== undefined) validate(userNameSchema, ctx.body.name);
           if (ctx.body?.department !== undefined) validate(departmentSchema, ctx.body.department);
           return;
         }
         case '/change-password':
-          return rejectIfAdminSession(ctx, 'The admin password is managed on the server.');
+          return rejectIfAdminSession(
+            ctx,
+            'ADMIN_PASSWORD_ON_SERVER',
+            'The admin password is managed on the server.',
+          );
         case '/link-social':
-          return rejectIfAdminSession(ctx, ADMIN_PASSWORD_ONLY);
+          return rejectIfAdminSession(ctx, 'ADMIN_PASSWORD_ONLY', ADMIN_PASSWORD_ONLY);
       }
     }),
   },
@@ -120,8 +131,9 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          if (!isCompanyEmail(user.email)) throw forbidden(COMPANY_EMAIL_ONLY);
-          if (isAdminEmail(user.email)) throw forbidden(ADMIN_PASSWORD_ONLY);
+          if (!isCompanyEmail(user.email))
+            throw forbidden('COMPANY_EMAIL_ONLY', COMPANY_EMAIL_ONLY);
+          if (isAdminEmail(user.email)) throw forbidden('ADMIN_PASSWORD_ONLY', ADMIN_PASSWORD_ONLY);
         },
       },
     },
@@ -133,7 +145,8 @@ export const auth = betterAuth({
             .select({ email: schema.user.email })
             .from(schema.user)
             .where(eq(schema.user.id, account.userId));
-          if (owner && isAdminEmail(owner.email)) throw forbidden(ADMIN_PASSWORD_ONLY);
+          if (owner && isAdminEmail(owner.email))
+            throw forbidden('ADMIN_PASSWORD_ONLY', ADMIN_PASSWORD_ONLY);
         },
       },
     },

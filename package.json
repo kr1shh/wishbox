@@ -12,6 +12,8 @@
     "dev:api": "pnpm --filter @wishbox/shared build && pnpm --filter @wishbox/api dev",
     "dev:web": "pnpm --filter @wishbox/shared build && pnpm --filter @wishbox/web dev",
     "build": "pnpm -r build",
+    "build:api": "pnpm --filter @wishbox/shared build && pnpm --filter @wishbox/api build",
+    "build:web": "pnpm --filter @wishbox/shared build && pnpm --filter @wishbox/web build",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm --filter @wishbox/shared build && pnpm -r typecheck",
     "format": "prettier --write .",

@@ -13,14 +13,14 @@ const optionalText = (max: number, label: string) =>
     .string()
     .trim()
     .max(max, `${label} must be ${max} characters or fewer`)
-    .optional()
+    .nullish()
     .transform((v) => (v ? v : null));
 
 const shopUrl = z
   .string()
   .trim()
   .max(ITEM_URL_MAX_LENGTH, 'Link is too long')
-  .optional()
+  .nullish()
   .transform((v) => (v ? v : null))
   .refine((v) => v === null || z.url({ protocol: /^https?$/ }).safeParse(v).success, {
     message: 'Enter a full link starting with http:// or https://',

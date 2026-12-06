@@ -2,10 +2,44 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type EventSettings {
+  """Last editable day, YYYY-MM-DD (IST)"""
+  lockDate: String
+  locked: Boolean!
+
+  """When lists become read-only"""
+  locksAt: DateTime
+  priceMaxInr: Int!
+  priceMinInr: Int!
+}
+
+type Mutation {
+  addWishlistItem(input: WishlistItemInput!): WishlistItem!
+
+  """Returns the removed item id"""
+  removeWishlistItem(id: ID!): ID!
+
+  """Returns the saved (trimmed) text"""
+  updateAboutMe(aboutMe: String!): String!
+  updateWishlistItem(id: ID!, input: WishlistItemInput!): WishlistItem!
+}
+
+type MyWishlist {
+  aboutMe: String!
+  items: [WishlistItem!]!
+  settings: EventSettings!
+}
+
 type Query {
   """Health check"""
   health: String!
   me: Viewer!
+  myWishlist: MyWishlist!
 }
 
 """The signed-in user"""
@@ -23,4 +57,25 @@ type Viewer {
 
   """True until a valid department is chosen (e.g. after Google sign-up)"""
   needsDepartment: Boolean!
+}
+
+type WishlistItem {
+  createdAt: DateTime!
+  id: ID!
+  name: String!
+  note: String
+
+  """
+  Price is outside the current range (the range changed after it was added)
+  """
+  outOfRange: Boolean!
+  priceInr: Int!
+  url: String
+}
+
+input WishlistItemInput {
+  name: String!
+  note: String
+  priceInr: Int!
+  url: String
 }

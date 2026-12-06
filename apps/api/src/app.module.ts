@@ -7,6 +7,7 @@ import type { Request, Response } from 'express';
 import { AppResolver } from './app.resolver.js';
 import { auth, CLIENT_IP_HEADER } from './modules/auth/auth.js';
 import { UsersModule } from './modules/users/users.module.js';
+import { WishlistModule } from './modules/wishlist/wishlist.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { UsersModule } from './modules/users/users.module.js';
       context: ({ req, res }: { req: Request; res: Response }) => ({ req, res }),
     }),
     UsersModule,
+    WishlistModule,
   ],
   providers: [AppResolver],
 })

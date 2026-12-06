@@ -1,4 +1,16 @@
-import { Field, Int, ObjectType } from '@nestjs/graphql';
+import { Field, InputType, Int, ObjectType } from '@nestjs/graphql';
+
+@InputType()
+export class EventSettingsInput {
+  @Field(() => Int)
+  priceMinInr: number;
+
+  @Field(() => Int)
+  priceMaxInr: number;
+
+  @Field(() => String, { nullable: true, description: 'Last editable day, YYYY-MM-DD (IST)' })
+  lockDate: string | null;
+}
 
 @ObjectType('EventSettings')
 export class EventSettingsModel {

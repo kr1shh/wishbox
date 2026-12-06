@@ -1,7 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { isWishlistLocked, lockInstant, type PriceRange } from '@wishbox/shared';
+import {
+  type EventSettingsInput,
+  eventSettingsSchema,
+  isWishlistLocked,
+  lockInstant,
+  type PriceRange,
+} from '@wishbox/shared';
 import { eq } from 'drizzle-orm';
-import { wishlistLockedError } from '../../common/errors.js';
+import { parseOrThrow, wishlistLockedError } from '../../common/errors.js';
 import { db } from '../../db/index.js';
 import { eventSettings } from '../../db/schema/index.js';
 import type { EventSettingsModel } from './settings.model.js';
@@ -23,6 +29,12 @@ export class SettingsService {
 
   static priceRange(settings: EventSettingsModel): PriceRange {
     return { min: settings.priceMinInr, max: settings.priceMaxInr };
+  }
+
+  async update(input: EventSettingsInput): Promise<EventSettingsModel> {
+    const data = parseOrThrow(eventSettingsSchema, input);
+    await db.update(eventSettings).set(data).where(eq(eventSettings.id, 1));
+    return this.get();
   }
 
   async getUnlocked(): Promise<EventSettingsModel> {

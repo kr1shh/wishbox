@@ -15,6 +15,13 @@
       "when": 1796534594769,
       "tag": "0001_seed_event_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796562776823,
+      "tag": "0002_cheerful_krista_starr",
+      "breakpoints": true
     }
   ]
 }

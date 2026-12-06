@@ -6,6 +6,7 @@ import { AuthModule } from '@thallesp/nestjs-better-auth';
 import type { Request, Response } from 'express';
 import { AppResolver } from './app.resolver.js';
 import { auth, CLIENT_IP_HEADER } from './modules/auth/auth.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { WishlistModule } from './modules/wishlist/wishlist.module.js';
 
@@ -28,6 +29,7 @@ import { WishlistModule } from './modules/wishlist/wishlist.module.js';
     }),
     UsersModule,
     WishlistModule,
+    AdminModule,
   ],
   providers: [AppResolver],
 })

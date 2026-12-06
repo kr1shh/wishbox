@@ -11,6 +11,7 @@ export interface MailMessage {
 
 const logger = new Logger('Mail');
 const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
+const BATCH_SIZE = 100;
 
 function printToConsole(message: MailMessage, reason: string) {
   logger.warn(
@@ -19,25 +20,44 @@ function printToConsole(message: MailMessage, reason: string) {
   );
 }
 
-export async function sendMail(message: MailMessage): Promise<boolean> {
-  if (!resend) {
-    printToConsole(message, 'RESEND_API_KEY is not set');
+function handleFailure(messages: MailMessage[], reason: string): boolean {
+  if (isProduction) {
+    for (const m of messages) logger.error(`Failed to send "${m.subject}" to ${m.to}: ${reason}`);
     return false;
   }
+  for (const m of messages) printToConsole(m, reason);
+  return true;
+}
 
-  let failure: string;
+const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
+
+/**
+ * Returns true once the email is handled: delivered, or printed to the console
+ * in development. False means it could not be delivered in production.
+ */
+export async function sendMail(message: MailMessage): Promise<boolean> {
+  if (!resend) return handleFailure([message], 'RESEND_API_KEY is not set');
+
   try {
     const { error } = await resend.emails.send({ from: env.MAIL_FROM, ...message });
-    if (!error) return true;
-    failure = error.message;
+    return error ? handleFailure([message], `Resend: ${error.message}`) : true;
   } catch (err) {
-    failure = err instanceof Error ? err.message : String(err);
+    return handleFailure([message], `Resend: ${errorMessage(err)}`);
   }
+}
 
-  if (isProduction) {
-    logger.error(`Failed to send "${message.subject}" to ${message.to}: ${failure}`);
-  } else {
-    printToConsole(message, `Resend: ${failure}`);
+export async function sendMailBatch(messages: MailMessage[]): Promise<boolean> {
+  if (!resend) return handleFailure(messages, 'RESEND_API_KEY is not set');
+
+  let ok = true;
+  for (let i = 0; i < messages.length; i += BATCH_SIZE) {
+    const chunk = messages.slice(i, i + BATCH_SIZE);
+    try {
+      const { error } = await resend.batch.send(chunk.map((m) => ({ from: env.MAIL_FROM, ...m })));
+      if (error) ok = handleFailure(chunk, `Resend: ${error.message}`) && ok;
+    } catch (err) {
+      ok = handleFailure(chunk, `Resend: ${errorMessage(err)}`) && ok;
+    }
   }
-  return false;
+  return ok;
 }

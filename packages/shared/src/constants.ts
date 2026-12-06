@@ -19,5 +19,8 @@ export const USER_NAME_MAX_LENGTH = 80;
 export const DEFAULT_PRICE_MIN_INR = 500;
 export const DEFAULT_PRICE_MAX_INR = 1500;
 
+/** Minimum gap before the same person can be reminded again. */
+export const REMINDER_COOLDOWN_HOURS = 24;
+
 /** Upper bound the admin can set for the price range (whole rupees). */
 export const PRICE_LIMIT_INR = 1_000_000;

@@ -1,7 +1,9 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { AuthHero } from '@/features/auth/components/auth-hero';
 import { fetchViewer, safeRedirect } from '@/features/session/session';
 
-/** Sign-in and registration screens: signed-in users go straight to the app. */
+/** Sign-in and registration screens: hero panel plus form panel. Signed-in users go straight to the app. */
 export const Route = createFileRoute('/_auth')({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
     redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
@@ -10,5 +12,23 @@ export const Route = createFileRoute('/_auth')({
     if (await fetchViewer(context.apolloClient))
       throw redirect({ href: safeRedirect(search.redirect) });
   },
-  component: Outlet,
+  component: AuthLayout,
 });
+
+function AuthLayout() {
+  return (
+    <div className="flex min-h-dvh flex-wrap">
+      <AuthHero />
+      <div className="flex min-w-0 flex-[1_1_400px] flex-col px-[clamp(20px,5vw,64px)] pt-6 pb-12">
+        <div className="flex justify-end">
+          <ThemeToggle />
+        </div>
+        <main className="flex flex-1 items-center justify-center pt-4">
+          <div className="w-full max-w-100">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

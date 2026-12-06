@@ -15,6 +15,8 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppEveryoneRouteImport } from './routes/_app/everyone'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
+import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 
 const AppRoute = AppRouteImport.update({
@@ -45,6 +47,16 @@ const AppProfileRoute = AppProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => AuthRoute,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -56,6 +68,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AppAdminRoute
   '/everyone': typeof AppEveryoneRoute
   '/profile': typeof AppProfileRoute
+  '/forgot-password': typeof AuthForgotPasswordRoute
+  '/register': typeof AuthRegisterRoute
   '/sign-in': typeof AuthSignInRoute
 }
 export interface FileRoutesByTo {
@@ -63,6 +77,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AppAdminRoute
   '/everyone': typeof AppEveryoneRoute
   '/profile': typeof AppProfileRoute
+  '/forgot-password': typeof AuthForgotPasswordRoute
+  '/register': typeof AuthRegisterRoute
   '/sign-in': typeof AuthSignInRoute
 }
 export interface FileRoutesById {
@@ -72,14 +88,30 @@ export interface FileRoutesById {
   '/_app/admin': typeof AppAdminRoute
   '/_app/everyone': typeof AppEveryoneRoute
   '/_app/profile': typeof AppProfileRoute
+  '/_auth/forgot-password': typeof AuthForgotPasswordRoute
+  '/_auth/register': typeof AuthRegisterRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/everyone' | '/profile' | '/sign-in'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/everyone'
+    | '/profile'
+    | '/forgot-password'
+    | '/register'
+    | '/sign-in'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/everyone' | '/profile' | '/sign-in'
+  to:
+    | '/'
+    | '/admin'
+    | '/everyone'
+    | '/profile'
+    | '/forgot-password'
+    | '/register'
+    | '/sign-in'
   id:
     | '__root__'
     | '/_app'
@@ -87,6 +119,8 @@ export interface FileRouteTypes {
     | '/_app/admin'
     | '/_app/everyone'
     | '/_app/profile'
+    | '/_auth/forgot-password'
+    | '/_auth/register'
     | '/_auth/sign-in'
     | '/_app/'
   fileRoutesById: FileRoutesById
@@ -140,6 +174,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_auth/forgot-password': {
+      id: '/_auth/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/register': {
+      id: '/_auth/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/_auth/sign-in': {
       id: '/_auth/sign-in'
       path: '/sign-in'
@@ -167,10 +215,14 @@ const AppRouteChildren: AppRouteChildren = {
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface AuthRouteChildren {
+  AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
+  AuthRegisterRoute: typeof AuthRegisterRoute
   AuthSignInRoute: typeof AuthSignInRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
+  AuthForgotPasswordRoute: AuthForgotPasswordRoute,
+  AuthRegisterRoute: AuthRegisterRoute,
   AuthSignInRoute: AuthSignInRoute,
 }
 

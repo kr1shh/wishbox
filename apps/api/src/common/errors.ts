@@ -28,3 +28,8 @@ export const wishlistLockedError = () =>
 
 export const limitReachedError = (message: string) =>
   new GraphQLError(message, { extensions: { code: 'LIMIT_REACHED' } });
+
+export const rateLimitedError = () =>
+  new GraphQLError('Too many requests. Wait a minute and try again.', {
+    extensions: { code: 'RATE_LIMITED' },
+  });

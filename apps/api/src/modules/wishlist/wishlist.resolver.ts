@@ -1,5 +1,6 @@
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
+import { WriteThrottle } from '../../common/decorators/throttle.decorator.js';
 import type { AuthUser } from '../auth/auth.js';
 import { MyWishlistModel, WishlistItemInput, WishlistItemModel } from './wishlist.model.js';
 import { WishlistService } from './wishlist.service.js';
@@ -13,6 +14,7 @@ export class WishlistResolver {
     return this.wishlist.getMine(user.id);
   }
 
+  @WriteThrottle()
   @Mutation(() => WishlistItemModel)
   addWishlistItem(
     @CurrentUser() user: AuthUser,
@@ -21,6 +23,7 @@ export class WishlistResolver {
     return this.wishlist.addItem(user.id, input);
   }
 
+  @WriteThrottle()
   @Mutation(() => WishlistItemModel)
   updateWishlistItem(
     @CurrentUser() user: AuthUser,
@@ -30,6 +33,7 @@ export class WishlistResolver {
     return this.wishlist.updateItem(user.id, id, input);
   }
 
+  @WriteThrottle()
   @Mutation(() => ID, { description: 'Returns the removed item id' })
   removeWishlistItem(
     @CurrentUser() user: AuthUser,
@@ -38,6 +42,7 @@ export class WishlistResolver {
     return this.wishlist.removeItem(user.id, id);
   }
 
+  @WriteThrottle()
   @Mutation(() => String, { description: 'Returns the saved (trimmed) text' })
   updateAboutMe(@CurrentUser() user: AuthUser, @Args('aboutMe') aboutMe: string): Promise<string> {
     return this.wishlist.updateAboutMe(user.id, aboutMe);

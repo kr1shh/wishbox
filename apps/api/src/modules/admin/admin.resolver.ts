@@ -1,5 +1,6 @@
 import { UseGuards } from '@nestjs/common';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { ReminderThrottle, WriteThrottle } from '../../common/decorators/throttle.decorator.js';
 import { AdminGuard } from '../../common/guards/admin.guard.js';
 import { EventSettingsInput, EventSettingsModel } from '../settings/settings.model.js';
 import { SettingsService } from '../settings/settings.service.js';
@@ -14,6 +15,7 @@ export class AdminResolver {
     private readonly settingsService: SettingsService,
   ) {}
 
+  @WriteThrottle()
   @Mutation(() => EventSettingsModel)
   updateEventSettings(@Args('input') input: EventSettingsInput): Promise<EventSettingsModel> {
     return this.settingsService.update(input);
@@ -24,11 +26,13 @@ export class AdminResolver {
     return this.adminService.listPending();
   }
 
+  @ReminderThrottle()
   @Mutation(() => PendingPersonModel)
   sendReminder(@Args('userId', { type: () => ID }) userId: string): Promise<PendingPersonModel> {
     return this.adminService.remind(userId);
   }
 
+  @ReminderThrottle()
   @Mutation(() => ReminderBatchResultModel)
   sendReminderToAll(): Promise<ReminderBatchResultModel> {
     return this.adminService.remindAll();

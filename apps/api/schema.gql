@@ -5,4 +5,22 @@
 type Query {
   """Health check"""
   health: String!
+  me: Viewer!
+}
+
+"""The signed-in user"""
+type Viewer {
+  department: String
+  email: String!
+  hasGoogle: Boolean!
+
+  """True if the account has a password (false for Google-only accounts)"""
+  hasPassword: Boolean!
+  id: ID!
+  image: String
+  isAdmin: Boolean!
+  name: String!
+
+  """True until a valid department is chosen (e.g. after Google sign-up)"""
+  needsDepartment: Boolean!
 }

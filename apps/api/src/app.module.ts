@@ -5,26 +5,27 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import type { Request, Response } from 'express';
 import { AppResolver } from './app.resolver.js';
-import { auth } from './modules/auth/auth.js';
+import { auth, CLIENT_IP_HEADER } from './modules/auth/auth.js';
+import { UsersModule } from './modules/users/users.module.js';
 
 @Module({
   imports: [
-    // Mounts Better Auth at /api/auth/* and registers a global guard: every
-    // route and resolver needs a session unless marked @AllowAnonymous().
     AuthModule.forRoot({
       auth,
-      // CORS is configured once for the whole app in main.ts.
       disableTrustedOriginsCors: true,
+      middleware: (req: Request, _res: Response, next: () => void) => {
+        req.headers[CLIENT_IP_HEADER] = req.ip ?? req.socket.remoteAddress ?? '';
+        next();
+      },
     }),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      // Written to apps/api/schema.gql (same path from src/ and dist/); the web
-      // app's GraphQL codegen reads it.
       autoSchemaFile: join(import.meta.dirname, '..', 'schema.gql'),
       sortSchema: true,
       playground: false,
       context: ({ req, res }: { req: Request; res: Response }) => ({ req, res }),
     }),
+    UsersModule,
   ],
   providers: [AppResolver],
 })

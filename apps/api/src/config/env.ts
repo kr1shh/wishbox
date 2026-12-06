@@ -25,8 +25,9 @@ const envSchema = z.object({
   RESEND_API_KEY: optional,
   MAIL_FROM: z.string().min(1),
 
-  ADMIN_EMAIL: z.email(),
+  ADMIN_EMAIL: z.email().transform((v) => v.toLowerCase()),
   ADMIN_PASSWORD_HASH: optional,
+  ADMIN_NAME: optional,
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -23,6 +23,7 @@
   --wb-hero: #173c2d;
   --wb-on-hero: #f6f0e4;
   --wb-hero-muted: #c9d5cd;
+  --wb-field: #ffffff;
 
   --wb-avatar-1: #e3ede7;
   --wb-avatar-1-fg: #1f4d3a;
@@ -46,6 +47,7 @@
   --wb-hero: #0f2a1f;
   --wb-on-hero: #f6f0e4;
   --wb-hero-muted: #b9c7be;
+  --wb-field: #0f1b16;
 
   --wb-avatar-1: #1f3a2f;
   --wb-avatar-1-fg: #cde5d8;
@@ -115,6 +117,8 @@
   --color-hero: var(--wb-hero);
   --color-on-hero: var(--wb-on-hero);
   --color-hero-muted: var(--wb-hero-muted);
+  /* Input background: white in light, darker than the surface in dark. */
+  --color-field: var(--wb-field);
   --color-avatar-1: var(--wb-avatar-1);
   --color-avatar-1-fg: var(--wb-avatar-1-fg);
   --color-avatar-2: var(--wb-avatar-2);

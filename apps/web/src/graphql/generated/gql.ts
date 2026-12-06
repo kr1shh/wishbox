@@ -2,7 +2,30 @@
 import * as types from './graphql';
 import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 
-const documents = {};
+/**
+ * Map of all GraphQL operations in the project.
+ *
+ * This map has several performance disadvantages:
+ * 1. It is not tree-shakeable, so it will include all operations in the project.
+ * 2. It is not minifiable, so the string of a GraphQL query will be multiple times inside the bundle.
+ * 3. It does not support dead code elimination, so it will add unused operations.
+ *
+ * Therefore it is highly recommended to use the babel or swc plugin for production.
+ * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
+ */
+type Documents = {
+    "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": typeof types.MeDocument,
+    "\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n": typeof types.PersonSummaryFragmentDoc,
+    "\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n": typeof types.WishlistItemFieldsFragmentDoc,
+    "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": typeof types.EventSettingsFieldsFragmentDoc,
+};
+const documents: Documents = {
+    "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": types.MeDocument,
+    "\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n": types.PersonSummaryFragmentDoc,
+    "\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n": types.WishlistItemFieldsFragmentDoc,
+    "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": types.EventSettingsFieldsFragmentDoc,
+};
+
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  *
@@ -16,6 +39,23 @@ const documents = {};
  * Please regenerate the types.
  */
 export function graphql(source: string): unknown;
+
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n"): (typeof documents)["\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n"): (typeof documents)["\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n"): (typeof documents)["\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n"): (typeof documents)["\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

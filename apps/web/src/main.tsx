@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 import './styles/globals.css';
+import { ErrorPage } from './components/error-page';
 import { apolloClient } from './lib/apollo';
 import { routeTree } from './routeTree.gen';
 
@@ -12,6 +13,7 @@ const router = createRouter({
   routeTree,
   context: { apolloClient },
   defaultPreload: 'intent',
+  defaultErrorComponent: ErrorPage,
   scrollRestoration: true,
 });
 

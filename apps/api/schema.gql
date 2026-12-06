@@ -35,11 +35,32 @@ type MyWishlist {
   settings: EventSettings!
 }
 
+type Person {
+  department: String
+  id: ID!
+  image: String
+  isMe: Boolean!
+  itemCount: Int!
+  name: String!
+}
+
+type PersonWishlist {
+  aboutMe: String!
+  items: [WishlistItem!]!
+  person: Person!
+}
+
 type Query {
   """Health check"""
   health: String!
   me: Viewer!
   myWishlist: MyWishlist!
+
+  """
+  Verified colleagues, sorted by name. Search matches name or department only.
+  """
+  people(search: String): [Person!]!
+  person(id: ID!): PersonWishlist!
 }
 
 """The signed-in user"""

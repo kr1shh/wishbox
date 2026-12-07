@@ -21,7 +21,7 @@ interface ItemCardProps {
   actions?: ReactNode;
 }
 
-/** A numbered wish. Also used for colleagues' lists, without actions. */
+/** A numbered wish on your own list. Colleagues' wishes use `WishCard` (features/person). */
 export function ItemCard({ item, index, outOfRangeHint, actions }: ItemCardProps) {
   return (
     <article className="flex items-start gap-5 rounded-card border border-border bg-surface py-5.5 pr-5.5 pl-6 max-sm:gap-3.5 max-sm:p-4.5">

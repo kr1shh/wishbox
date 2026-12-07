@@ -15,6 +15,7 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  */
 type Documents = {
     "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": typeof types.PeopleDocument,
+    "\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n": typeof types.PersonWishlistDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": typeof types.MeDocument,
     "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": typeof types.MyWishlistDocument,
     "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": typeof types.AddWishlistItemDocument,
@@ -27,6 +28,7 @@ type Documents = {
 };
 const documents: Documents = {
     "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": types.PeopleDocument,
+    "\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n": types.PersonWishlistDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": types.MeDocument,
     "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": types.MyWishlistDocument,
     "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": types.AddWishlistItemDocument,
@@ -56,6 +58,10 @@ export function graphql(source: string): unknown;
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n"): (typeof documents)["\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n"): (typeof documents)["\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

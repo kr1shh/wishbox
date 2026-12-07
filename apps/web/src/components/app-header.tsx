@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useMatch } from '@tanstack/react-router';
 import type { Viewer } from '@/features/session/session';
 import { ThemeToggle } from './theme-toggle';
 import { UserAvatar } from './user-avatar';
@@ -7,6 +7,8 @@ const tabClass =
   'border-b-2 border-transparent px-3.5 py-3 text-[15px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:border-gold aria-[current=page]:font-semibold aria-[current=page]:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none';
 
 export function AppHeader({ viewer }: { viewer: Viewer }) {
+  // A colleague's page belongs under Everyone.
+  const onPerson = !!useMatch({ from: '/_app/people/$personId', shouldThrow: false });
   return (
     <header className="border-b border-border bg-surface">
       <div className="mx-auto flex max-w-content flex-col gap-2.5 px-[clamp(20px,4vw,40px)] pt-4">
@@ -43,7 +45,7 @@ export function AppHeader({ viewer }: { viewer: Viewer }) {
           <Link to="/" activeOptions={{ exact: true }} className={tabClass}>
             My wishlist
           </Link>
-          <Link to="/everyone" className={tabClass}>
+          <Link to="/everyone" className={tabClass} aria-current={onPerson ? 'page' : undefined}>
             Everyone
           </Link>
           {viewer.isAdmin && (

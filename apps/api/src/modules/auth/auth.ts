@@ -11,7 +11,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { eq } from 'drizzle-orm';
 import type { z } from 'zod';
-import { env, isProduction } from '../../config/env.js';
+import { env, isProduction, webOrigins } from '../../config/env.js';
 import { db } from '../../db/index.js';
 import * as schema from '../../db/schema/index.js';
 import { sendMail } from '../mail/mail.js';
@@ -51,7 +51,7 @@ async function rejectIfAdminSession(
 export const auth = betterAuth({
   baseURL: env.BETTER_AUTH_URL,
   secret: env.BETTER_AUTH_SECRET,
-  trustedOrigins: [env.WEB_ORIGIN],
+  trustedOrigins: webOrigins,
   database: drizzleAdapter(db, { provider: 'pg', schema }),
 
   user: {

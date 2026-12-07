@@ -14,6 +14,18 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
   WEB_ORIGIN: z.url(),
+  EXTRA_WEB_ORIGINS: z
+    .string()
+    .optional()
+    .transform((v) =>
+      v
+        ? v
+            .split(',')
+            .map((o) => o.trim())
+            .filter(Boolean)
+        : [],
+    )
+    .pipe(z.array(z.url())),
 
   DATABASE_URL: z.url(),
 
@@ -38,3 +50,6 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 export const isProduction = env.NODE_ENV === 'production';
+
+/** Every web origin allowed to call the API (CORS) and Better Auth. */
+export const webOrigins = [env.WEB_ORIGIN, ...env.EXTRA_WEB_ORIGINS];

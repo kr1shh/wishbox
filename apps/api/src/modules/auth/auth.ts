@@ -1,5 +1,10 @@
 import { Logger } from '@nestjs/common';
-import { ALLOWED_EMAIL_DOMAIN, departmentSchema, userNameSchema } from '@wishbox/shared';
+import {
+  ALLOWED_EMAIL_DOMAIN,
+  departmentSchema,
+  passwordSchema,
+  userNameSchema,
+} from '@wishbox/shared';
 import { hash, verify } from 'argon2';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -25,12 +30,14 @@ const forbidden = (code: string, message: string) => new APIError('FORBIDDEN', {
 const ADMIN_PASSWORD_ONLY = 'This account can only sign in with its password.';
 const COMPANY_EMAIL_ONLY = `Use your @${ALLOWED_EMAIL_DOMAIN} email address.`;
 
-function validate(schema: z.ZodType, value: unknown) {
+function validate(schema: z.ZodType, value: unknown, code = 'INVALID_INPUT') {
   const result = schema.safeParse(value);
   if (!result.success) {
-    throw new APIError('BAD_REQUEST', { message: result.error.issues[0]?.message });
+    throw new APIError('BAD_REQUEST', { code, message: result.error.issues[0]?.message });
   }
 }
+
+const validatePassword = (value: unknown) => validate(passwordSchema, value, 'WEAK_PASSWORD');
 
 async function rejectIfAdminSession(
   ctx: Parameters<typeof getSessionFromCtx>[0],
@@ -106,8 +113,12 @@ export const auth = betterAuth({
             throw forbidden('ADMIN_EMAIL_SIGN_UP', 'This email address cannot be used to sign up.');
           validate(userNameSchema, ctx.body?.name);
           validate(departmentSchema, ctx.body?.department);
+          validatePassword(ctx.body?.password);
           return;
         }
+        case '/reset-password':
+          validatePassword(ctx.body?.newPassword);
+          return;
         case '/update-user': {
           if (ctx.body?.image !== undefined)
             throw forbidden('PHOTO_NOT_EDITABLE', 'Profile photos cannot be changed.');
@@ -116,11 +127,13 @@ export const auth = betterAuth({
           return;
         }
         case '/change-password':
-          return rejectIfAdminSession(
+          await rejectIfAdminSession(
             ctx,
             'ADMIN_PASSWORD_ON_SERVER',
             'The admin password is managed on the server.',
           );
+          validatePassword(ctx.body?.newPassword);
+          return;
         case '/link-social':
           return rejectIfAdminSession(ctx, 'ADMIN_PASSWORD_ONLY', ADMIN_PASSWORD_ONLY);
       }

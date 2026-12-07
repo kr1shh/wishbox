@@ -40,7 +40,7 @@ export function PersonPage() {
           className="size-19 font-heading text-[28px] font-medium"
         />
         <div className="flex min-w-0 flex-col gap-1.5">
-          <h1 className="text-[clamp(32px,4vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] break-words">
+          <h1 className="text-[clamp(32px,4vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] wrap-break-word">
             {person.name}
           </h1>
           <p className="text-[15px] text-muted-foreground">{details.join(' · ')}</p>
@@ -66,7 +66,7 @@ export function PersonPage() {
               >
                 About {firstName}
               </h2>
-              <p className="font-heading text-[19px] leading-[1.55] break-words whitespace-pre-line">
+              <p className="font-heading text-[19px] leading-[1.55] wrap-break-word whitespace-pre-line">
                 {aboutMe}
               </p>
             </section>

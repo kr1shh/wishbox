@@ -25,10 +25,10 @@ export function WishCard({ item, index }: { item: WishlistItemFieldsFragment; in
           {String(index + 1).padStart(2, '0')}
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <h3 className="font-sans text-[17px] leading-[1.35] font-semibold break-words">
+          <h3 className="font-sans text-[17px] leading-[1.35] font-semibold wrap-break-word">
             {item.name}
           </h3>
-          <p className="text-sm leading-normal break-words text-muted-foreground">
+          <p className="text-sm leading-normal wrap-break-word text-muted-foreground">
             <span className="font-semibold text-foreground">{formatInr(item.priceInr)}</span>
             {item.note && <> · {item.note}</>}
           </p>

@@ -1,5 +1,6 @@
-import type { ApolloClient } from '@apollo/client';
+import type { ApolloCache, ApolloClient } from '@apollo/client';
 import { CombinedGraphQLErrors } from '@apollo/client/errors';
+import { useSuspenseQuery } from '@apollo/client/react';
 import { redirect } from '@tanstack/react-router';
 import { graphql } from '@/graphql/generated';
 import type { MeQuery } from '@/graphql/generated/graphql';
@@ -22,6 +23,15 @@ export const ME_QUERY = graphql(`
 `);
 
 export type Viewer = MeQuery['me'];
+
+/**
+ * The signed-in user, live from the Apollo cache. Use this in components rather than the
+ * route context's `viewer`, which is a snapshot from navigation and misses cache updates
+ * (a saved name, a disconnected Google account). Only inside the signed-in routes.
+ */
+export function useViewer(): Viewer {
+  return useSuspenseQuery(ME_QUERY).data.me;
+}
 
 export function isUnauthenticated(error: unknown): boolean {
   return (
@@ -55,4 +65,16 @@ export async function requireViewer(client: ApolloClient, currentHref: string): 
 export async function signOut(client: ApolloClient) {
   await authClient.signOut();
   await client.clearStore();
+}
+
+/** Updates the cached signed-in user after an auth call, so the header and guards see it at once. */
+export function patchViewer(
+  cache: ApolloCache,
+  id: string,
+  fields: Partial<Pick<Viewer, 'name' | 'department' | 'needsDepartment' | 'hasGoogle'>>,
+) {
+  cache.modify({
+    id: cache.identify({ __typename: 'Viewer', id }),
+    fields: Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, () => value])),
+  });
 }

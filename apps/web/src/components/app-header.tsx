@@ -1,12 +1,13 @@
 import { Link, useMatch } from '@tanstack/react-router';
-import type { Viewer } from '@/features/session/session';
+import { useViewer } from '@/features/session/session';
 import { ThemeToggle } from './theme-toggle';
 import { UserAvatar } from './user-avatar';
 
 const tabClass =
   'border-b-2 border-transparent px-3.5 py-3 text-[15px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:border-gold aria-[current=page]:font-semibold aria-[current=page]:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none';
 
-export function AppHeader({ viewer }: { viewer: Viewer }) {
+export function AppHeader() {
+  const viewer = useViewer();
   // A colleague's page belongs under Everyone.
   const onPerson = !!useMatch({ from: '/_app/people/$personId', shouldThrow: false });
   return (

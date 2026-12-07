@@ -20,6 +20,10 @@ const MESSAGES: Record<string, string> = {
   INVALID_TOKEN: 'That link isn’t valid any more. Sign in and we’ll send you a new one.',
   USER_NOT_FOUND: 'That link isn’t valid any more. Sign in and we’ll send you a new one.',
   INVALID_USER: 'That link belongs to a different account. Sign out and open it again.',
+  INVALID_PASSWORD: 'Your current password isn’t right.',
+  FAILED_TO_UNLINK_LAST_ACCOUNT:
+    'Google is your only way to sign in. Set a password first, then disconnect Google.',
+  ACCOUNT_NOT_FOUND: 'That sign-in method is already disconnected.',
   access_denied: 'Google sign-in was cancelled.',
   account_not_linked: 'We couldn’t link your Google account. Sign in with your email and password.',
   unable_to_link_account:

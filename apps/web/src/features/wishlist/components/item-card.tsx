@@ -32,7 +32,7 @@ export function ItemCard({ item, index, outOfRangeHint, actions }: ItemCardProps
         {String(index + 1).padStart(2, '0')}
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h3 className="font-sans text-[17px] leading-[1.35] font-semibold break-words">
+        <h3 className="font-sans text-[17px] leading-[1.35] font-semibold wrap-break-word">
           {item.name}
         </h3>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
@@ -51,7 +51,9 @@ export function ItemCard({ item, index, outOfRangeHint, actions }: ItemCardProps
           )}
         </div>
         {item.note && (
-          <p className="text-sm leading-normal break-words text-muted-foreground">{item.note}</p>
+          <p className="text-sm leading-normal wrap-break-word text-muted-foreground">
+            {item.note}
+          </p>
         )}
         {item.outOfRange && outOfRangeHint && (
           <p className="flex items-start gap-1.5 text-[13px] leading-normal text-link">

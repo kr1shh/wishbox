@@ -1,6 +1,15 @@
+import { Link } from '@tanstack/react-router';
+
 const SNOWFLAKE = 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 5.5l2.5-2M9.5 20.5l2.5-2 2.5 2';
 
-export function AuthHero() {
+const STEPS = [
+  'Create your account with your work email.',
+  'Add a few wishes within the gift range.',
+  'Peek at your Christmas friend’s list and shop.',
+];
+
+/** The register variant swaps the tagline for the three steps, as in the design. */
+export function AuthHero({ variant = 'sign-in' }: { variant?: 'sign-in' | 'register' }) {
   return (
     <section
       aria-label="Welcome"
@@ -33,7 +42,7 @@ export function AuthHero() {
         <path d={SNOWFLAKE} />
       </svg>
 
-      <div className="relative flex items-center gap-2.5">
+      <Link to="/sign-in" className="relative flex w-fit items-center gap-2.5 text-on-hero">
         <svg
           aria-hidden="true"
           width="24"
@@ -47,17 +56,35 @@ export function AuthHero() {
           <path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
         </svg>
         <span className="font-heading text-[22px] font-semibold tracking-[-0.01em]">WishBox</span>
-      </div>
+      </Link>
 
-      <div className="relative flex max-w-[480px] flex-col gap-5">
-        <p className="font-heading text-[clamp(36px,4.6vw,58px)] leading-[1.05] font-medium tracking-[-0.02em]">
-          A little wish goes a long way.
-        </p>
-        <p className="text-[17px] leading-relaxed text-hero-muted">
-          Add what you’d love this Christmas, then peek at your Christmas friend’s list. No
-          guessing, just good gifts.
-        </p>
-      </div>
+      {variant === 'register' ? (
+        <div className="relative flex max-w-[480px] flex-col gap-6">
+          <p className="font-heading text-[clamp(36px,4.6vw,56px)] leading-[1.05] font-medium tracking-[-0.02em]">
+            Join this year’s Christmas Friend.
+          </p>
+          <ol className="flex flex-col gap-3.5 text-base leading-normal text-hero-muted">
+            {STEPS.map((step, i) => (
+              <li key={step} className="flex items-baseline gap-3.5">
+                <span aria-hidden="true" className="w-4 shrink-0 font-heading text-xl text-deco">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <div className="relative flex max-w-[480px] flex-col gap-5">
+          <p className="font-heading text-[clamp(36px,4.6vw,58px)] leading-[1.05] font-medium tracking-[-0.02em]">
+            A little wish goes a long way.
+          </p>
+          <p className="text-[17px] leading-relaxed text-hero-muted">
+            Add what you’d love this Christmas, then peek at your Christmas friend’s list. No
+            guessing, just good gifts.
+          </p>
+        </div>
+      )}
 
       <div className="relative flex items-center gap-3.5 text-sm text-hero-muted">
         <span aria-hidden="true" className="h-px w-10 bg-deco" />

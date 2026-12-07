@@ -2,14 +2,18 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/lib/auth-client';
 
+interface GoogleButtonProps {
+  callbackPath: string;
+  onError: (message: string) => void;
+  label?: string;
+}
+
 /** Starts Google sign-in. Better Auth redirects back to `callbackPath`, or to /sign-in?error=… if refused. */
 export function GoogleButton({
   callbackPath,
   onError,
-}: {
-  callbackPath: string;
-  onError: (message: string) => void;
-}) {
+  label = 'Continue with Google',
+}: GoogleButtonProps) {
   const [pending, setPending] = useState(false);
 
   async function start() {
@@ -41,7 +45,7 @@ export function GoogleButton({
       >
         G
       </span>
-      {pending ? 'Opening Google…' : 'Continue with Google'}
+      {pending ? 'Opening Google…' : label}
     </Button>
   );
 }

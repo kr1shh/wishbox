@@ -15,6 +15,7 @@ import { safeRedirect } from '@/features/session/session';
 import { authClient } from '@/lib/auth-client';
 import { env } from '@/lib/env';
 import { authErrorMessage } from './auth-errors';
+import { verifyCallbackURL } from './auth-urls';
 import { GoogleButton } from './components/google-button';
 import { OrDivider } from './components/or-divider';
 
@@ -51,7 +52,7 @@ export function SignInPage() {
       email,
       password: values.password,
       // Used by the verification link if the email isn't confirmed yet.
-      callbackURL: window.location.origin + target,
+      callbackURL: verifyCallbackURL(target),
     });
 
     if (error) {

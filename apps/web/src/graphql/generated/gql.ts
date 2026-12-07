@@ -14,6 +14,10 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  query AdminPanel {\n    eventSettings {\n      ...EventSettingsFields\n    }\n    peopleWithoutWishlist {\n      id\n      name\n      department\n      image\n      lastRemindedAt\n      canRemindAt\n    }\n    people {\n      id\n    }\n  }\n": typeof types.AdminPanelDocument,
+    "\n  mutation UpdateEventSettings($input: EventSettingsInput!) {\n    updateEventSettings(input: $input) {\n      ...EventSettingsFields\n    }\n  }\n": typeof types.UpdateEventSettingsDocument,
+    "\n  mutation SendReminder($userId: ID!) {\n    sendReminder(userId: $userId) {\n      id\n      lastRemindedAt\n      canRemindAt\n    }\n  }\n": typeof types.SendReminderDocument,
+    "\n  mutation SendReminderToAll {\n    sendReminderToAll {\n      sent\n      skipped\n    }\n  }\n": typeof types.SendReminderToAllDocument,
     "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": typeof types.PeopleDocument,
     "\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n": typeof types.PersonWishlistDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": typeof types.MeDocument,
@@ -27,6 +31,10 @@ type Documents = {
     "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": typeof types.EventSettingsFieldsFragmentDoc,
 };
 const documents: Documents = {
+    "\n  query AdminPanel {\n    eventSettings {\n      ...EventSettingsFields\n    }\n    peopleWithoutWishlist {\n      id\n      name\n      department\n      image\n      lastRemindedAt\n      canRemindAt\n    }\n    people {\n      id\n    }\n  }\n": types.AdminPanelDocument,
+    "\n  mutation UpdateEventSettings($input: EventSettingsInput!) {\n    updateEventSettings(input: $input) {\n      ...EventSettingsFields\n    }\n  }\n": types.UpdateEventSettingsDocument,
+    "\n  mutation SendReminder($userId: ID!) {\n    sendReminder(userId: $userId) {\n      id\n      lastRemindedAt\n      canRemindAt\n    }\n  }\n": types.SendReminderDocument,
+    "\n  mutation SendReminderToAll {\n    sendReminderToAll {\n      sent\n      skipped\n    }\n  }\n": types.SendReminderToAllDocument,
     "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": types.PeopleDocument,
     "\n  query PersonWishlist($id: ID!) {\n    person(id: $id) {\n      aboutMe\n      person {\n        ...PersonSummary\n        itemCount\n        isMe\n      }\n      items {\n        ...WishlistItemFields\n      }\n    }\n    eventSettings {\n      ...EventSettingsFields\n    }\n  }\n": types.PersonWishlistDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": types.MeDocument,
@@ -54,6 +62,22 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query AdminPanel {\n    eventSettings {\n      ...EventSettingsFields\n    }\n    peopleWithoutWishlist {\n      id\n      name\n      department\n      image\n      lastRemindedAt\n      canRemindAt\n    }\n    people {\n      id\n    }\n  }\n"): (typeof documents)["\n  query AdminPanel {\n    eventSettings {\n      ...EventSettingsFields\n    }\n    peopleWithoutWishlist {\n      id\n      name\n      department\n      image\n      lastRemindedAt\n      canRemindAt\n    }\n    people {\n      id\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateEventSettings($input: EventSettingsInput!) {\n    updateEventSettings(input: $input) {\n      ...EventSettingsFields\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateEventSettings($input: EventSettingsInput!) {\n    updateEventSettings(input: $input) {\n      ...EventSettingsFields\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation SendReminder($userId: ID!) {\n    sendReminder(userId: $userId) {\n      id\n      lastRemindedAt\n      canRemindAt\n    }\n  }\n"): (typeof documents)["\n  mutation SendReminder($userId: ID!) {\n    sendReminder(userId: $userId) {\n      id\n      lastRemindedAt\n      canRemindAt\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation SendReminderToAll {\n    sendReminderToAll {\n      sent\n      skipped\n    }\n  }\n"): (typeof documents)["\n  mutation SendReminderToAll {\n    sendReminderToAll {\n      sent\n      skipped\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

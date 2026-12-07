@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Tooling, the data model and most of the API are done (on `feature/api`): auth rules, My wishlist, Everyone and colleague wishlists, and Admin (event settings and reminders). `pnpm typecheck`, `pnpm lint` and both builds pass. GraphQL hardening is in place too. The web screens come next.
+Tooling, the data model and most of the API are done (on `feature/api`): auth rules, My wishlist, Everyone and colleague wishlists, and Admin (event settings and reminders). `pnpm typecheck`, `pnpm lint` and both builds pass. GraphQL hardening is in place too. All seven web screens are built on `feature/web`; a final end-to-end pass comes next.
 
 ## Version pins (deliberate; don't bump without checking)
 
@@ -66,6 +66,11 @@ Tooling, the data model and most of the API are done (on `feature/api`): auth ru
     - Google-only users get "Email me a link", a password reset that creates the password login.
     - Google is disconnected via `listAccounts` + `unlinkAccount({ accountId })`; this Better Auth version takes the account row id, not the provider. Disconnect is hidden when Google is the only sign-in.
     - The admin sees only a note that the password is set on the server.
+  - Admin (`features/admin`):
+    - The settings form types prices as text and pipes into the shared `eventSettingsSchema`; an empty lock date saves as null. Saving evicts `myWishlist` and `person`, because out-of-range flags and lock state are computed per list. The page keys the form on the saved values.
+    - Who's ready: a single reminder's result updates that person's cached row (`lastRemindedAt`, `canRemindAt`); "Email all" only returns counts, so it refetches the admin query. Reminder buttons are hidden while lists are locked.
+    - The mockup's Admins section is left out on purpose (one admin, set in the environment).
+    - Codegen maps the `DateTime` scalar to `string`. Format timestamps with `formatDateTime()` (IST) and compare calendar dates with `todayInIST()`, both in `lib/dates.ts`.
   - `cn` doesn't merge WishBox's custom radius utilities (`rounded-input` etc.) with stock ones, so override them with `!` (for example `rounded-full!`).
   - The item form (`features/wishlist/components/item-form.tsx` + `use-item-form.ts`) wraps the shared `wishlistItemSchema(range)`, with the price typed as text (`1,250` and `₹800` are accepted). `ItemCard` renders a numbered wish on your own list; a colleague's page uses `WishCard` in `features/person` (a "View on shop" button, "Any shop is fine" without a link). Opening your own `/people/$id` redirects to `/`, and an unknown id renders the route's `notFoundComponent`. Calendar dates such as `lockDate` are formatted with `formatDay()` in `lib/dates.ts`.
 - **Don't hand-edit or format generated files:** `apps/api/schema.gql`, `apps/api/src/db/schema/auth.ts`, `apps/api/drizzle/`, `apps/web/src/routeTree.gen.ts`, `apps/web/src/graphql/generated/`.

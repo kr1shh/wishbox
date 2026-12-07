@@ -18,7 +18,7 @@ export function PageHeader({ heading, description, children }: PageHeaderProps) 
           <p className="text-base leading-relaxed text-muted-foreground">{description}</p>
         )}
       </div>
-      {children && <div className="flex flex-wrap gap-2.5">{children}</div>}
+      {children && <div className="flex flex-wrap gap-2.5 max-sm:w-full">{children}</div>}
     </div>
   );
 }

@@ -14,6 +14,7 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": typeof types.PeopleDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": typeof types.MeDocument,
     "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": typeof types.MyWishlistDocument,
     "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": typeof types.AddWishlistItemDocument,
@@ -25,6 +26,7 @@ type Documents = {
     "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": typeof types.EventSettingsFieldsFragmentDoc,
 };
 const documents: Documents = {
+    "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n": types.PeopleDocument,
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": types.MeDocument,
     "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": types.MyWishlistDocument,
     "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": types.AddWishlistItemDocument,
@@ -50,6 +52,10 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n"): (typeof documents)["\n  query People {\n    people {\n      ...PersonSummary\n      itemCount\n      isMe\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

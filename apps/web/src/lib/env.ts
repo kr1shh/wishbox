@@ -3,6 +3,7 @@ import { z } from 'zod';
 const schema = z.object({
   VITE_API_URL: z.url(),
   VITE_GRAPHQL_URL: z.url(),
+
   // 'true' once the API has GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET; hides Google sign-in until then.
   VITE_GOOGLE_SIGN_IN: z.enum(['true', 'false']).default('false'),
 });

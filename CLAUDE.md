@@ -15,7 +15,7 @@ Tooling, the data model and most of the API are done (on `feature/api`): auth ru
 ## Commands (run from the repo root)
 
 - `pnpm db:up` / `pnpm db:down`: local Postgres 18 in Docker (`postgres:postgres@localhost:5433/wishbox`), for development only. It uses port 5433 because a native Windows PostgreSQL service already holds 5432
-- `pnpm dev`: builds shared, then runs shared (tsc watch), the API (port 4000) and the web app (port 5173) in parallel · `pnpm dev:api` / `pnpm dev:web`: one app
+- `pnpm dev`: builds shared, then runs shared (tsc watch), the API (port 4000) and the web app (port 2345) in parallel · `pnpm dev:api` / `pnpm dev:web`: one app
 - `pnpm build` (everything) · `pnpm build:api` / `pnpm build:web` (shared + one app)
 - `pnpm lint` · `pnpm typecheck` · `pnpm format` / `format:check`
 - For one package: `pnpm --filter @wishbox/api <script>` (also `@wishbox/web`, `@wishbox/shared`)
@@ -33,7 +33,7 @@ Tooling, the data model and most of the API are done (on `feature/api`): auth ru
 
 - **ESM everywhere.** NestJS 12, Better Auth and the Nest adapter are ESM-only, so the API and shared packages are `"type": "module"` with `module: nodenext`. Relative imports in those packages must end in `.js`, and code uses `import.meta.dirname`, not `__dirname`. The web app uses Vite's bundler resolution with the `@/` alias for `src/`.
 - **API config:** `src/config/env.ts` loads `apps/api/.env` and validates it with zod. Import `env` from there and never read `process.env` directly. Google and Resend keys are optional, so the app runs before they're set up: the Google provider is only enabled when its keys exist.
-- **API request flow:** `main.ts` turns off Nest's body parser (Better Auth needs the raw body; the adapter re-adds parsers for everything else) and sets up helmet and CORS (`WEB_ORIGIN`, with credentials). `AuthModule.forRoot` mounts Better Auth at `/api/auth/*` and registers a **global guard**: every route and resolver needs a session unless it's marked `@AllowAnonymous()` or `@OptionalAuth()`. GraphQL is code-first. The schema is written to `apps/api/schema.gql`, which is committed because web codegen reads it.
+- **API request flow:** `main.ts` turns off Nest's body parser (Better Auth needs the raw body; the adapter re-adds parsers for everything else) and sets up helmet and CORS (`webOrigins`: `WEB_ORIGIN` plus the optional comma-separated `EXTRA_WEB_ORIGINS`, with credentials). Better Auth's `trustedOrigins` uses the same list. To open the dev app from another device, use the LAN IP everywhere (web `VITE_API_URL`/`VITE_GRAPHQL_URL`, API `WEB_ORIGIN`/`BETTER_AUTH_URL`), because a page on the IP calling `localhost` won't get the session cookie. `AuthModule.forRoot` mounts Better Auth at `/api/auth/*` and registers a **global guard**: every route and resolver needs a session unless it's marked `@AllowAnonymous()` or `@OptionalAuth()`. GraphQL is code-first. The schema is written to `apps/api/schema.gql`, which is committed because web codegen reads it.
 - **Auth rules** live in `src/modules/auth/auth.ts`:
   - `hooks.before` checks sign-up (company email, not the admin email, name, department) and update-user (no `image` changes, valid name and department). It also refuses change-password and link-social for the admin.
   - `databaseHooks` enforce the planetmedia.in domain on every user create, including Google, and block non-password accounts for the admin.

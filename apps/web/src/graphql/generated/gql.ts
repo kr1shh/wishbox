@@ -15,12 +15,22 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  */
 type Documents = {
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": typeof types.MeDocument,
+    "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": typeof types.MyWishlistDocument,
+    "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": typeof types.AddWishlistItemDocument,
+    "\n  mutation UpdateWishlistItem($id: ID!, $input: WishlistItemInput!) {\n    updateWishlistItem(id: $id, input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": typeof types.UpdateWishlistItemDocument,
+    "\n  mutation RemoveWishlistItem($id: ID!) {\n    removeWishlistItem(id: $id)\n  }\n": typeof types.RemoveWishlistItemDocument,
+    "\n  mutation UpdateAboutMe($aboutMe: String!) {\n    updateAboutMe(aboutMe: $aboutMe)\n  }\n": typeof types.UpdateAboutMeDocument,
     "\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n": typeof types.PersonSummaryFragmentDoc,
     "\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n": typeof types.WishlistItemFieldsFragmentDoc,
     "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": typeof types.EventSettingsFieldsFragmentDoc,
 };
 const documents: Documents = {
     "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n": types.MeDocument,
+    "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n": types.MyWishlistDocument,
+    "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": types.AddWishlistItemDocument,
+    "\n  mutation UpdateWishlistItem($id: ID!, $input: WishlistItemInput!) {\n    updateWishlistItem(id: $id, input: $input) {\n      ...WishlistItemFields\n    }\n  }\n": types.UpdateWishlistItemDocument,
+    "\n  mutation RemoveWishlistItem($id: ID!) {\n    removeWishlistItem(id: $id)\n  }\n": types.RemoveWishlistItemDocument,
+    "\n  mutation UpdateAboutMe($aboutMe: String!) {\n    updateAboutMe(aboutMe: $aboutMe)\n  }\n": types.UpdateAboutMeDocument,
     "\n  fragment PersonSummary on Person {\n    id\n    name\n    department\n    image\n  }\n": types.PersonSummaryFragmentDoc,
     "\n  fragment WishlistItemFields on WishlistItem {\n    id\n    name\n    priceInr\n    url\n    note\n    outOfRange\n    createdAt\n  }\n": types.WishlistItemFieldsFragmentDoc,
     "\n  fragment EventSettingsFields on EventSettings {\n    priceMinInr\n    priceMaxInr\n    lockDate\n    locksAt\n    locked\n  }\n": types.EventSettingsFieldsFragmentDoc,
@@ -44,6 +54,26 @@ export function graphql(source: string): unknown;
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n"): (typeof documents)["\n  query Me {\n    me {\n      id\n      name\n      email\n      image\n      department\n      isAdmin\n      needsDepartment\n      hasPassword\n      hasGoogle\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n"): (typeof documents)["\n  query MyWishlist {\n    myWishlist {\n      aboutMe\n      items {\n        ...WishlistItemFields\n      }\n      settings {\n        ...EventSettingsFields\n      }\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n"): (typeof documents)["\n  mutation AddWishlistItem($input: WishlistItemInput!) {\n    addWishlistItem(input: $input) {\n      ...WishlistItemFields\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateWishlistItem($id: ID!, $input: WishlistItemInput!) {\n    updateWishlistItem(id: $id, input: $input) {\n      ...WishlistItemFields\n    }\n  }\n"): (typeof documents)["\n  mutation UpdateWishlistItem($id: ID!, $input: WishlistItemInput!) {\n    updateWishlistItem(id: $id, input: $input) {\n      ...WishlistItemFields\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation RemoveWishlistItem($id: ID!) {\n    removeWishlistItem(id: $id)\n  }\n"): (typeof documents)["\n  mutation RemoveWishlistItem($id: ID!) {\n    removeWishlistItem(id: $id)\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation UpdateAboutMe($aboutMe: String!) {\n    updateAboutMe(aboutMe: $aboutMe)\n  }\n"): (typeof documents)["\n  mutation UpdateAboutMe($aboutMe: String!) {\n    updateAboutMe(aboutMe: $aboutMe)\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

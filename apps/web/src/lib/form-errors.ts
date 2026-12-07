@@ -9,9 +9,9 @@ const FORM_CODES = new Set(['BAD_USER_INPUT', 'NOT_FOUND', 'LIMIT_REACHED', 'WIS
  * as `root.server` (show it with <FormAlert>). Returns false for errors the
  * Apollo error link already reports (network, server, rate limit, session).
  */
-export function applyServerErrors<T extends FieldValues>(
+export function applyServerErrors<T extends FieldValues, C = unknown, O = T>(
   error: unknown,
-  form: UseFormReturn<T>,
+  form: UseFormReturn<T, C, O>,
 ): boolean {
   if (!CombinedGraphQLErrors.is(error)) return false;
   const known = new Set(Object.keys(form.formState.defaultValues ?? {}));

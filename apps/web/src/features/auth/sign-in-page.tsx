@@ -33,7 +33,9 @@ export function SignInPage() {
   const router = useRouter();
   const apollo = useApolloClient();
   const target = safeRedirect(search.redirect);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(
+    search.reset ? 'Your password has been changed. Sign in with your new password.' : null,
+  );
   const [alert, setAlert] = useState<string | null>(
     search.error ? authErrorMessage({ code: search.error }) : null,
   );

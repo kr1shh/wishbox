@@ -22,7 +22,7 @@ import { authClient } from '@/lib/auth-client';
 import { env } from '@/lib/env';
 import { authErrorMessage, EMAIL_ERROR_CODES } from './auth-errors';
 import { verifyCallbackURL } from './auth-urls';
-import { CheckInbox } from './components/check-inbox';
+import { CheckInbox, EmailAddress } from './components/check-inbox';
 import { GoogleButton } from './components/google-button';
 import { OrDivider } from './components/or-divider';
 import { PasswordStrength } from './components/password-strength';
@@ -93,12 +93,21 @@ export function RegisterPage() {
     return (
       <CheckInbox
         email={sentTo}
-        target={target}
+        onResend={async () => {
+          const { error } = await authClient.sendVerificationEmail({
+            email: sentTo,
+            callbackURL: verifyCallbackURL(target),
+          });
+          return error ? authErrorMessage(error) : null;
+        }}
         onUseDifferentEmail={() => {
           cameBack.current = true;
           setSentTo(null);
         }}
-      />
+      >
+        We sent a verification link to <EmailAddress>{sentTo}</EmailAddress>. Open it to activate
+        your account, then come back to start your wishlist.
+      </CheckInbox>
     );
   }
 

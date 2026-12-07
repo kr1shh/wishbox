@@ -1,19 +1,19 @@
 import { Mail } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
-import { authErrorMessage } from '../auth-errors';
-import { verifyCallbackURL } from '../auth-urls';
 
 const RESEND_COOLDOWN_SECONDS = 30;
 
 interface CheckInboxProps {
   email: string;
-  target: string;
+  /** What the email is for, e.g. "We sent a verification link to …". */
+  children: ReactNode;
+  /** Sends the email again. Resolves to an error message, or null on success. */
+  onResend: () => Promise<string | null>;
   onUseDifferentEmail: () => void;
 }
 
-export function CheckInbox({ email, target, onUseDifferentEmail }: CheckInboxProps) {
+export function CheckInbox({ email, children, onResend, onUseDifferentEmail }: CheckInboxProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_SECONDS);
   const [sending, setSending] = useState(false);
@@ -30,12 +30,9 @@ export function CheckInbox({ email, target, onUseDifferentEmail }: CheckInboxPro
 
   async function resend() {
     setSending(true);
-    const { error } = await authClient.sendVerificationEmail({
-      email,
-      callbackURL: verifyCallbackURL(target),
-    });
+    const error = await onResend();
     setSending(false);
-    setStatus(error ? authErrorMessage(error) : `We sent another link to ${email}.`);
+    setStatus(error ?? `We sent another link to ${email}.`);
     if (!error) setCooldown(RESEND_COOLDOWN_SECONDS);
   }
 
@@ -54,11 +51,7 @@ export function CheckInbox({ email, target, onUseDifferentEmail }: CheckInboxPro
       >
         Check your inbox
       </h1>
-      <p className="text-base leading-relaxed text-muted-foreground">
-        We sent a verification link to{' '}
-        <strong className="font-semibold text-foreground">{email}</strong>. Open it to activate your
-        account, then come back to start your wishlist.
-      </p>
+      <p className="text-base leading-relaxed text-muted-foreground">{children}</p>
       <div className="flex flex-wrap gap-3">
         <Button
           variant="outline"
@@ -77,4 +70,9 @@ export function CheckInbox({ email, target, onUseDifferentEmail }: CheckInboxPro
       </p>
     </div>
   );
+}
+
+/** The email address in bold, for CheckInbox descriptions. */
+export function EmailAddress({ children }: { children: string }) {
+  return <strong className="font-semibold text-foreground">{children}</strong>;
 }

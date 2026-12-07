@@ -5,3 +5,6 @@
  */
 export const verifyCallbackURL = (target: string) =>
   `${window.location.origin}/sign-in?redirect=${encodeURIComponent(target)}`;
+
+/** Where password reset links land, with ?token=… (or ?error=INVALID_TOKEN). */
+export const resetRedirectURL = () => `${window.location.origin}/reset-password`;

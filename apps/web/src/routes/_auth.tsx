@@ -8,7 +8,9 @@ export const Route = createFileRoute('/_auth')({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => ({
     redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
   }),
-  beforeLoad: async ({ context, search }) => {
+  beforeLoad: async ({ context, search, location }) => {
+    // A reset link must work even in a browser where someone is still signed in.
+    if (location.pathname === '/reset-password') return;
     if (await fetchViewer(context.apolloClient))
       throw redirect({ href: safeRedirect(search.redirect) });
   },
@@ -25,7 +27,7 @@ function AuthLayout() {
           <ThemeToggle />
         </div>
         <main className="flex flex-1 items-center justify-center pt-4">
-          <div className="w-full max-w-100">
+          <div className="w-full max-w-105">
             <Outlet />
           </div>
         </main>

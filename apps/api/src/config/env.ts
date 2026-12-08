@@ -36,6 +36,12 @@ const envSchema = z.object({
 
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
+  // SMTP wins over Resend when SMTP_USER and SMTP_PASS are set. Gmail: the account's
+  // address and an app password (spaces are dropped, so paste it as Google shows it).
+  SMTP_HOST: z.string().min(1).default('smtp.gmail.com'),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_USER: optional,
+  SMTP_PASS: optional.transform((v) => v?.replace(/\s+/g, '')),
   RESEND_API_KEY: optional,
   MAIL_FROM: z.string().min(1),
 

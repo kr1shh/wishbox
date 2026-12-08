@@ -5,6 +5,7 @@ import {
   passwordSchema,
   userNameSchema,
 } from '@wishbox/shared';
+import { waitUntil } from '@vercel/functions';
 import { hash, verify } from 'argon2';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -74,7 +75,7 @@ export const auth = betterAuth({
         logger.warn('Password reset requested for the admin account; ignored.');
         return;
       }
-      void sendMail(resetPasswordMessage(user.email, user.name, url));
+      waitUntil(sendMail(resetPasswordMessage(user.email, user.name, url)));
     },
   },
 
@@ -83,7 +84,7 @@ export const auth = betterAuth({
     sendOnSignIn: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
-      void sendMail(verifyEmailMessage(user.email, user.name, url));
+      waitUntil(sendMail(verifyEmailMessage(user.email, user.name, url)));
     },
   },
 

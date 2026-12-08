@@ -4,7 +4,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @wishbox/shared build && pnpm build && mkdir -p public",
   "outputDirectory": "public",
-  "regions": ["bom1"],
+  "regions": ["hnd1"],
   "functions": {
     "api/index.js": { "includeFiles": "dist/**" }
   },

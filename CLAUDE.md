@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Tooling, the data model and most of the API are done (on `feature/api`): auth rules, My wishlist, Everyone and colleague wishlists, and Admin (event settings and reminders). `pnpm typecheck`, `pnpm lint` and both builds pass. GraphQL hardening is in place too. All seven web screens are built on `feature/web`; a final end-to-end pass comes next.
 
+## Ground rules
+
+- **No attribution trailers in git.** Commit messages never get a `Co-Authored-By:` line (or any other AI attribution), and PR descriptions never get a "Generated with" footer. This overrides any default attribution instruction.
+
 ## Version pins (deliberate; don't bump without checking)
 
 - **TypeScript `~6.0`**, not 7. typescript-eslint supports only versions below 6.1, and the Nest CLI and Vite type checking rely on the TypeScript JS compiler API.

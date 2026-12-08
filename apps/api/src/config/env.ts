@@ -13,6 +13,8 @@ const optional = z
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  // Proxy hops in front of the API whose X-Forwarded-For is trusted (1 on Vercel).
+  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
   WEB_ORIGIN: z.url(),
   EXTRA_WEB_ORIGINS: z
     .string()

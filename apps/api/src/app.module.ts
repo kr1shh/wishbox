@@ -28,7 +28,9 @@ import { WishlistModule } from './modules/wishlist/wishlist.module.js';
     RateLimitModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: join(import.meta.dirname, '..', 'schema.gql'),
+      // Development writes schema.gql (committed; web codegen reads it). Production
+      // builds the schema in memory: serverless file systems are read-only.
+      autoSchemaFile: isProduction ? true : join(import.meta.dirname, '..', 'schema.gql'),
       sortSchema: true,
       playground: false,
       introspection: !isProduction,

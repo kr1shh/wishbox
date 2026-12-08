@@ -1,17 +1,9 @@
-import { NestFactory } from '@nestjs/core';
-import helmet from 'helmet';
-import { AppModule } from './app.module.js';
-import { env, isProduction, webOrigins } from './config/env.js';
+import { env } from './config/env.js';
+import { createApp } from './create-app.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    bodyParser: false,
-  });
-
-  app.use(helmet({ contentSecurityPolicy: isProduction ? undefined : false }));
-  app.enableCors({ origin: webOrigins, credentials: true });
+  const app = await createApp();
   app.enableShutdownHooks();
-
   await app.listen(env.PORT);
 }
 void bootstrap();

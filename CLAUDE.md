@@ -73,6 +73,7 @@ Tooling, the data model and most of the API are done (on `feature/api`): auth ru
     - Codegen maps the `DateTime` scalar to `string`. Format timestamps with `formatDateTime()` (IST) and compare calendar dates with `todayInIST()`, both in `lib/dates.ts`.
   - `cn` doesn't merge WishBox's custom radius utilities (`rounded-input` etc.) with stock ones, so override them with `!` (for example `rounded-full!`).
   - The item form (`features/wishlist/components/item-form.tsx` + `use-item-form.ts`) wraps the shared `wishlistItemSchema(range)`, with the price typed as text (`1,250` and `₹800` are accepted). `ItemCard` renders a numbered wish on your own list; a colleague's page uses `WishCard` in `features/person` (a "View on shop" button, "Any shop is fine" without a link). Opening your own `/people/$id` redirects to `/`, and an unknown id renders the route's `notFoundComponent`. Calendar dates such as `lockDate` are formatted with `formatDay()` in `lib/dates.ts`.
+- **API deployment (Vercel + Supabase):** `apps/api/vercel.json` (Vercel Root Directory `apps/api`, framework Other) builds shared and the API with `nest build` (tsc keeps the decorator metadata), then rewrites every path to `api/index.js`, which re-exports `dist/vercel.js`: a handler that builds the app once per instance via `createApp()` (`src/create-app.ts`, shared with `main.ts`). The region is `bom1`. In production the GraphQL schema is built in memory (the file system is read-only), so regenerate `schema.gql` locally. Set `TRUST_PROXY=1` there. `DATABASE_URL` is Supabase's transaction pooler (port 6543) with `?uselibpqcompat=true&sslmode=require`. Run migrations from your machine: `DATABASE_URL=<session pooler URL> pnpm --filter @wishbox/api db:migrate`. Rate-limit counters are per function instance there.
 - **Don't hand-edit or format generated files:** `apps/api/schema.gql`, `apps/api/src/db/schema/auth.ts`, `apps/api/drizzle/`, `apps/web/src/routeTree.gen.ts`, `apps/web/src/graphql/generated/`.
 - Empty folders hold a `.gitkeep` so the layout survives in git. Delete a folder's `.gitkeep` as soon as you add a real file to it.
 
@@ -143,7 +144,7 @@ Avatar tint pairs (background/foreground) rotate in this order. Light: #E3EDE7/#
 
 ## Open decisions
 
-Hosting.
+Web hosting and the domain: the API is on Vercel, and the session cookie needs the web app and API on the same site (shared parent domain, or the web host proxying `/api` and `/graphql`).
 
 **Design changes still needed:** take photo upload off Registration and Profile, take "Add and remove admins" off the Admin screen, and show the Admin tab only to the admin account.
 
